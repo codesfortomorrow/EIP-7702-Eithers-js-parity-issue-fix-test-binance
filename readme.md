@@ -1,6 +1,6 @@
 # block-sync-light
 
-Checks that our patched **ethers 6.17.0** can sync BSC blocks with EIP-7702 transactions whose authorizations have an out-of-range `yParity`. Unpatched ethers crashes on these blocks. It also explains how to roll the fix out to ChainPay production safely.
+Checks that our patched **ethers 6.17.0** can sync BSC blocks with EIP-7702 transactions whose authorizations have an out-of-range `yParity`. Unpatched ethers crashes on these blocks. It also explains how to roll the fix out to Payment Interface production safely.
 
 ---
 
@@ -156,23 +156,23 @@ Expected: `ethers 6.17.0 (NOT patched)`, `FAIL 134791688 ... invalid yParity`, t
 
 ---
 
-## 4. Rolling out to ChainPay production
+## 4. Rolling out to Payment Interface production
 
 Do this in order and don't skip stages. Each stage has a pass condition.
 
 ### Stage 0: Prerequisites
 
 - [ ] Section 3 passes with the RPC that production uses, or one equivalent to it.
-- [ ] ChainPay's `package-lock.json` resolves ethers to exactly `6.17.0`:
+- [ ] Payment Interface's `package-lock.json` resolves ethers to exactly `6.17.0`:
   ```powershell
   npm ls ethers
   ```
   Every line must show `ethers@6.17.0`. If another package pulls in a different ethers version, that copy is **not** patched.
 
-### Stage 1: Add the patch to ChainPay (on a branch)
+### Stage 1: Add the patch to Payment Interface (on a branch)
 
-1. Copy `patches/ethers+6.17.0.patch` from this repo into `chainpay/patches/`.
-2. In `chainpay/package.json`:
+1. Copy `patches/ethers+6.17.0.patch` from this repo into `Payment Interface/patches/`.
+2. In `Payment Interface/package.json`:
    ```json
    "dependencies": {
      "ethers": "6.17.0",
